@@ -1,0 +1,6 @@
+Madrid;15.2
+Barcelona;16.8
+Sevilla;19.1
+Bilbao;14.3
+Zaragoza;15.9
+Murcia;18.4

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+   <modelVersion>4.0.0</modelVersion>
+   <groupId>com.ejemplo</groupId>
+   <artifactId>ejercicio</artifactId>
+   <version>1.0-SNAPSHOT</version>
+
+   <properties>
+      <maven.compiler.release>17</maven.compiler.release>
+      <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+   </properties>
+
+   <dependencies>
+      <!-- JUnit 5: solo necesaria para compilar y ejecutar las pruebas,
+           por eso lleva scope "test"; no se incluye en el JAR final. -->
+      <dependency>
+         <groupId>org.junit.jupiter</groupId>
+         <artifactId>junit-jupiter</artifactId>
+         <version>5.10.2</version>
+         <scope>test</scope>
+      </dependency>
+
+      <!-- Gson: biblioteca que usa el propio código de la aplicación
+           (p. ej. para serializar/deserializar JSON), por eso lleva el
+           scope por defecto "compile": está disponible tanto al compilar
+           como al ejecutar, y sí se necesita en tiempo de ejecución del
+           programa final. -->
+      <dependency>
+         <groupId>com.google.code.gson</groupId>
+         <artifactId>gson</artifactId>
+         <version>2.11.0</version>
+      </dependency>
+   </dependencies>
+
+   <build>
+      <plugins>
+         <!-- Responsable de ejecutar las pruebas JUnit durante la fase
+              "test" del ciclo de vida de Maven. Se declara explícitamente
+              con una versión reciente para garantizar la compatibilidad
+              con JUnit 5 (las versiones antiguas de Surefire solo saben
+              ejecutar JUnit 4 de forma nativa). -->
+         <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <version>3.2.5</version>
+         </plugin>
+      </plugins>
+   </build>
+</project>
